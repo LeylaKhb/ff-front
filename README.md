@@ -8,14 +8,12 @@
 - регистрация, авторизация и восстановление пароля;
 - загрузка данных профиля пользователя и компаний;
 - просмотр расписания поставок и запись на поставку;
-- калькулятор стоимости;
 - работа с текущими заказами и историей заказов;
 - управление профилем и смена пароля;
 - админ-разделы:
   - управление заказами;
   - редактирование заказа;
   - управление поставками (типы, шаблоны, планируемые, текущие);
-  - управление сервисными пользователями;
   - управление направлениями и ценами.
 
 ## Технологии
@@ -25,16 +23,13 @@
 - React 18 + TypeScript
 - React Router v6
 - Vite (production build)
-- Create React App scripts (dev/test)
 - SCSS/CSS
 - React Select, React Datepicker
-- date-fns / moment
 
 ### Интеграции
 
 - REST API через `fetch` и helper `apiFetch` (с `credentials: include`);
 - проксирование API в dev-режиме на backend (`http://localhost:8080`);
-- интеграция оплаты через PayKeeper (в формах заказа).
 
 ## Структура проекта
 
@@ -55,13 +50,13 @@ ivlev_front/
 │  │  ├─ PersonalAccount.tsx      # личный кабинет
 │  │  ├─ CurrentOrders.tsx        # текущие заказы
 │  │  ├─ AllOrders.tsx            # история заказов
-│  │  └─ admin/                   # страницы админки
+│  │  └─ admin/                   # страницы админ-панели
 │  ├─ components/
 │  │  ├─ layout/                  # layout, шапка, формы логина/регистрации
 │  │  ├─ routes/                  # AuthRoute/AdminRoute/NotAuthRoute
 │  │  ├─ schedule/                # компоненты записи на поставку
 │  │  ├─ personal_page/           # компоненты личного кабинета
-│  │  └─ admin/                   # UI админки
+│  │  └─ admin/                   # UI админ-панели
 │  ├─ services/
 │  │  ├─ OrderService.ts          # создание заказа
 │  │  └─ CalculatorService.ts     # расчёт стоимости
@@ -133,8 +128,7 @@ Dev proxy на backend указан в `package.json`:
 Публичные:
 
 - `/`, `/schedule` - расписание поставок;
-- `/registration`, `/login`, `/recover_password`;
-- `/calculator`.
+- `/registration`, `/login`, `/recover_password`.
 
 Требуют авторизации:
 
@@ -146,15 +140,12 @@ Dev proxy на backend указан в `package.json`:
 
 - `/admin_page`;
 - `/admin/orders`, `/admin/orders/:id`;
-- `/admin/workers`;
-- `/admin/supplies`;
-- `/admin/directions`.
+- `/admin/supplies`.
 
 ## API и доменные модули
 
 - авторизация/профиль: `src/context/AuthContext.tsx`, `src/components/layout/LoginForm.tsx`;
 - оформление заказа: `src/services/OrderService.ts`, `src/components/schedule/ScheduleForm.tsx`;
-- калькулятор: `src/services/CalculatorService.ts`, `src/pages/Calculator.tsx`;
 - расписание поставок: `src/pages/Schedule.tsx`;
 - личный кабинет и компании: `src/pages/PersonalAccount.tsx`, `src/components/personal_page/CompaniesWindow.tsx`;
 - админка заказов: `src/pages/admin/AdminOrdersPage.tsx`, `src/pages/admin/AdminChangeOrderPage.tsx`;
