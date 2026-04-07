@@ -1,0 +1,305 @@
+/* Контейнер страницы */
+.supplies-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+/* Хедер (кнопка добавить) */
+.supplies-header {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Заголовки секций */
+.supplies-section-title {
+    margin: 24px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.supplies-header-link {
+    white-space: nowrap;
+}
+
+.supplies-tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: -4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.supplies-tab {
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #4b5563;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.supplies-tab:hover {
+    color: #1f2937;
+}
+
+.supplies-tab:focus-visible {
+    outline: 2px solid #b752c9;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.supplies-tab.is-active {
+    color: #7e22ce;
+    border-bottom-color: #7e22ce;
+}
+
+/* Таблица поставок */
+.supplies-table thead {
+    background-color: #f9fafb;
+}
+
+.supplies-table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #4b5563;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.supplies-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.supplies-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.supplies-table tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.supplies-table tbody td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Действия в таблице */
+.supplies-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.supplies-actions > button {
+    white-space: nowrap;
+}
+
+.supplies-section-note {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0 0 8px;
+}
+
+.supplies-warehouse-note {
+    font-size: 12px;
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+/* ---- Модалка ---- */
+
+.supplies-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.supplies-modal {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 24px 20px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+}
+
+.supplies-modal-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Форма внутри модалки */
+.supplies-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Ряд для дат */
+.supplies-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.supplies-form-col {
+    flex: 1;
+}
+
+/* Города забора */
+.supplies-cities-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.supplies-cities-row__select {
+    flex: 1;
+}
+
+/* Список складов */
+.supplies-warehouses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.supplies-warehouse-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.supplies-warehouse-col {
+    min-width: 0;
+}
+
+.supplies-warehouse-remove {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+/* Кнопка добавить склад */
+.supplies-add-warehouse-btn {
+    margin-top: 4px;
+}
+
+/* Кнопки в модалке */
+.supplies-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* React-select (classNamePrefix="supplies-select") */
+.supplies-select__control {
+    border-radius: 8px !important;
+    border-color: #d1d5db !important;
+    min-height: 38px;
+    box-shadow: none !important;
+}
+
+.supplies-select__control--is-focused {
+    border-color: #b752c9 !important;
+    box-shadow: 0 0 0 1px rgba(183, 82, 201, 0.25) !important;
+}
+
+.supplies-select__multi-value {
+    background: rgba(183, 82, 201, 0.08);
+}
+
+.supplies-select__multi-value__label {
+    color: #4b5563;
+}
+
+.supplies-select__option--is-focused {
+    background: rgba(148, 163, 184, 0.18) !important;
+}
+
+.supplies-select__option--is-selected {
+    background: #b752c9 !important;
+}
+
+/* Модалка удаления */
+.supplies-delete-modal {
+    max-width: 520px;
+}
+
+.supplies-delete-text {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.supplies-delete-warning {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #b91c1c;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .supplies-warehouse-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .supplies-page {
+        padding: 24px 12px 40px;
+    }
+
+    .supplies-modal {
+        margin: 0 12px;
+        padding: 20px 16px 16px;
+    }
+
+    .supplies-form-row {
+        flex-direction: column;
+    }
+
+    .supplies-cities-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .supplies-warehouse-row {
+        grid-template-columns: 1fr;
+    }
+
+    .supplies-tab {
+        padding: 10px 8px;
+    }
+}
+
+.supplies-form-col .react-datepicker__input-container input {
+    display: block;
+    width: 230px;
+    height: 30px;
+}

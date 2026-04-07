@@ -1,0 +1,339 @@
+header {
+    width: 100%;
+    height: 70px;
+    position: fixed;
+    z-index: 100;
+    background-color: white;
+    padding: 10px 2%;
+    border-bottom: #c7ccd1 solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer {
+    width: 100%;
+    padding-left: 1%;
+    padding-right: 1%;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-flow: row;
+    margin-top: 30px;
+}
+
+.select_header {
+    display: none;
+}
+
+.menu_and_logo {
+    display: flex;
+    flex-flow: row;
+}
+
+.menu_header {
+    display: none;
+    width: 50px;
+    height: 50px;
+    font-size: 35px;
+    color: #b752c9;
+    cursor: pointer;
+}
+
+.links_container_footer {
+    display: flex;
+    justify-content: space-between;
+    flex-flow: column;
+    padding-bottom: 30px;
+    align-items: start;
+}
+
+.links_container_footer_block {
+    display: flex;
+    justify-content: space-between;
+    flex-flow: row;
+    width: 50%;
+    align-items: center;
+}
+
+.links_container_header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+.link_header_footer {
+    text-decoration: none;
+    color: #333;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-block; /* чтобы transform работал плавно */
+}
+
+.links_container_header .link_header_footer {
+    padding: 12px 18px;
+    transition: background 0.3s, color 0.3s, transform 0.2s ease;
+}
+
+.link_header_footer:hover {
+    background-color: #f9f9f9;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.arrow {
+    margin-left: 5px;
+    transition: transform 0.3s;
+}
+
+.dropdown:hover .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown_content {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: white;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    min-width: 180px;
+    z-index: 10;
+}
+
+.dropdown:hover .dropdown_content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown_content a {
+    padding: 10px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s;
+    border-radius: 0;
+}
+
+.dropdown_content a:hover {
+    background-color: #f9f9f9;
+}
+
+.header_footer_buttons {
+    display: flex;
+    justify-content: right;
+}
+
+.logo_and_button .header_footer_buttons {
+    display: none;
+}
+
+.registration_button {
+    height: 40px;
+    width: 150px;
+    border-radius: 6px;
+    border: #b752c9 2px solid;
+    background: none;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #b752c9;
+    margin-right: 10px;
+    box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.footer_button {
+    height: 40px;
+    width: 150px;
+    border-radius: 6px;
+    border: #343f52 2px solid;
+    background: none;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #343f52;
+}
+
+.login_button {
+    height: 40px;
+    width: 150px;
+    border-radius: 6px;
+    border: #b752c9 2px solid;
+    background: #b752c9;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.menu_header_block {
+    background-color: #b752c9;
+    width: 28px;
+    height: 3px;
+    position: absolute;
+    left: 25px;
+    transition: .25s ease-in-out;
+    z-index: 2;
+
+}
+
+.menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: #ffffff;
+    opacity: 1;
+    margin-right: auto;
+    z-index: 1;
+}
+
+.menu_ul {
+    text-align: center;
+    margin-top: 150px;
+    padding-left: 0;
+}
+
+.menu_li {
+    list-style-type: none;
+    margin: 20px auto;
+}
+
+.menu_li_link {
+    line-height: 1.17;
+    color: #3d3d3d;
+    font-size: 24px;
+    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    text-decoration: none;
+}
+
+@media screen and (max-width: 1340px) {
+    .links_container_header {
+        display: none;
+    }
+
+    .menu_header {
+        display: initial;
+    }
+}
+
+@media screen and (max-width: 920px) {
+    .logo_and_button .header_footer_buttons {
+        display: initial;
+    }
+
+    footer .header_footer_buttons {
+        display: none;
+    }
+
+    .logo_and_button {
+        display: flex;
+        justify-content: space-between;
+        width: 95%;
+    }
+
+    footer {
+        flex-flow: column;
+        padding-bottom: 50px;
+        align-items: center;
+    }
+
+    .links_container_footer {
+        width: 300px;
+        margin-bottom: 10px;
+        margin-top: 10px;
+    }
+
+    .links_container_footer_block {
+        width: 80%;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .header_footer_buttons {
+        flex-flow: column;
+        justify-content: space-between;
+    }
+
+    .registration_button, .login_button {
+        height: 30px;
+        width: 140px;
+        font-size: 0.8rem;
+    }
+
+    .login_button {
+        margin-top: 5px;
+    }
+
+    .links_container_footer {
+        width: 450px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .registration_button, .login_button {
+        height: 25px;
+        width: 100px;
+        font-size: 0.7rem;
+    }
+
+    .registration_button {
+        font-size: 0.57rem;
+    }
+
+    .links_container_footer {
+        flex-flow: column;
+        margin-left: 55px;
+    }
+
+    .links_container_footer .link_header_footer {
+        margin-bottom: 10px;
+    }
+
+    .logo_and_button .header_footer_buttons {
+        display: none;
+    }
+
+    footer .header_footer_buttons {
+        margin-left: 55px;
+        margin-bottom: 20px;
+        display: initial;
+    }
+
+    footer {
+        align-items: flex-start;
+    }
+
+    .links_container_footer {
+        width: 50%;
+        gap: 3px;
+        padding-bottom: 10px;
+    }
+
+    .footer_button {
+        height: 35px;
+        width: 135px;
+    }
+
+    .links_container_footer_block {
+        flex-flow: column;
+        width: 100%;
+        justify-content: start;
+        align-items: start;
+    }
+}

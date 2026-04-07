@@ -1,0 +1,177 @@
+/* Контейнер страницы */
+.service-users-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+/* Заголовки используются общие: .admin-heading, .admin-subtitle, .admin-card и т.д. */
+
+/* Хедер над таблицей (кнопка добавить) */
+.service-users-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+/* Таблица сервисных пользователей */
+.service-users-table thead {
+    background-color: #f9fafb;
+}
+
+.service-users-table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #4b5563;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.service-users-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.service-users-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.service-users-table tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.service-users-table tbody td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Имя + почта */
+.service-user-name {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.service-user-email {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Бейджи ролей */
+.admin-role-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #eef2ff;
+    color: #4f46e5;
+    margin-bottom: 4px;
+}
+
+/* Мутный текст */
+.admin-muted {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* Действия */
+.service-users-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Кнопка удалить (чёрная с красным акцентом) */
+.admin-button-secondary--danger {
+    background-color: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+.admin-button-secondary--danger:hover {
+    background-color: #000000cc;
+}
+
+/* ---- Модалка ---- */
+
+.service-user-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.service-user-modal {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 24px 20px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+}
+
+.service-user-modal-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Форма внутри модалки */
+.service-user-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Список ролей (чекбоксы) */
+.service-user-roles-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.service-user-role-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.service-user-role-item input[type="checkbox"] {
+    accent-color: #b752c9;
+    width: 14px;
+    height: 14px;
+}
+
+/* Кнопки модалки */
+.service-user-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Уже есть .admin-button-primary, .admin-button-secondary и .admin-spinner из прошлых страниц */
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .service-users-page {
+        padding: 24px 12px 40px;
+    }
+
+    .service-user-modal {
+        margin: 0 12px;
+        padding: 20px 16px 16px;
+    }
+}

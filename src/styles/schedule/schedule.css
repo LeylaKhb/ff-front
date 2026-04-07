@@ -1,0 +1,251 @@
+.arrow_calculator_curved {
+    width: 50px;
+    position: absolute;
+    left: -65px;
+    top: -30px;
+}
+
+.arrow_calculator_straight {
+    width: 20px;
+    position: absolute;
+    display: none;
+    left: 150px;
+    top: -50px
+}
+
+.calculator_div {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+}
+
+.calculator_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background-color: #ef40bf;
+    border-radius: 100px;
+    height: 60px;
+    width: 330px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 30px auto auto;
+    position: relative;
+}
+
+.table_row, .table_header {
+    /*display: flex;*/
+    /*justify-content: space-between;*/
+    width: 80%;
+    position: relative;
+    border-bottom: 1px solid #cbcbcb;
+    height: 60px;
+
+}
+
+.first_column_schedule, .second_column_schedule, .third_column_schedule, .fourth_column_schedule {
+    position: absolute;
+    top: 50%;
+    left: 2%;
+    transform: translateY(-50%);
+    text-align: center;
+    /*height: 60px;*/
+}
+
+.third_column_schedule {
+    text-align: left;
+}
+
+.second_column_schedule {
+    left: 20%;
+    word-wrap: break-word;
+    width: 18%;
+}
+
+.third_column_schedule {
+    left: 48%;
+    width: 40%;
+    word-wrap: break-word;
+}
+
+.fourth_column_schedule {
+    left: 88%;
+}
+
+.table_header {
+    font-size: 14px;
+    color: #575F6E;
+}
+
+.table_row {
+    font-size: 16px;
+    color: #242731;
+    /*font-family: 'Mediator', Arial, sans-serif;*/
+}
+
+.sign_up_schedule_button {
+    color: #b752c9;
+    border: 1px solid #b752c9;
+    border-radius: 6px;
+    background-color: white;
+    padding-right: 10px;
+    padding-left: 10px;
+    height: 25px;
+    cursor: pointer;
+    margin-right: 2px;
+}
+
+.user-type-selector {
+    display: flex;
+    width: 80%;
+    border: 2px solid #b752c9;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.user-type-option {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.user-type-label {
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease;
+    font-family: sans-serif;
+    font-weight: 500;
+    text-align: center;
+}
+
+.user-type-label.active {
+    background-color: #b752c9;
+    color: white;
+}
+
+.hidden-radio {
+    display: none;
+}
+
+@media screen and (max-width: 1100px) {
+    .fourth_column_schedule {
+        left: 80%;
+    }
+
+    .third_column_schedule {
+        left: 43%;
+        width: 35%;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .second_column_schedule {
+        left: 23%;
+        width: 12%;
+    }
+
+    .third_column_schedule {
+        left: 38%;
+        width: 40%;
+    }
+
+    .first_column_schedule, .second_column_schedule, .third_column_schedule, .fourth_column_schedule {
+        font-size: 12px;
+    }
+
+    .table_header {
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .arrow_calculator_curved {
+        display: none;
+    }
+
+    .arrow_calculator_straight {
+        display: initial;
+    }
+
+    .calculator_button {
+        margin-top: 60px;
+    }
+
+    .second_column_schedule {
+        display: none;
+    }
+
+    .third_column_schedule {
+        left: 26%;
+        width: 45%;
+    }
+
+    .fourth_column_schedule {
+        left: 75%;
+    }
+
+    .sign_up_schedule_button {
+        font-size: 12px;
+        padding-right: 5px;
+        padding-left: 5px;
+        height: 25px;
+    }
+}
+
+@media screen and (max-width: 470px) {
+    .table_row, .table_header {
+        width: 90%;
+    }
+
+    .third_column_schedule {
+        left: 33%;
+        width: 40%;
+    }
+}
+
+/* контейнер */
+.city-switch {
+    display: inline-flex;
+    background: #f3f0f7;
+    border-radius: 14px;
+    padding: 4px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* кнопка */
+.city-switch-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 18px;
+    border-radius: 10px;
+    /*font-weight: 600;*/
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #5a5a6a;
+}
+
+/* hover */
+.city-switch-btn:hover {
+    color: #000;
+}
+
+/* активная */
+.city-switch-btn.active {
+    /*border: 2px solid #b752c9;*/
+    background: #b752c9;
+    color: #fff;
+    /*box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);*/
+}

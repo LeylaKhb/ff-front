@@ -1,0 +1,168 @@
+.select_calculator {
+    width: 60%;
+    font-size: 14px;
+}
+.schedule_form .select_calculator {
+    width: 100%;
+}
+.schedule_form .__select {
+    width: 100%;
+    height: 60px;
+}
+.schedule_form .__select__content {
+    top: 60px;
+}
+.schedule_form .__select__label {
+    height: 60px;
+}
+
+.calculator_label {
+    margin-top: 30px;
+    width: 40%;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-family: 'Montserrat',Arial,sans-serif;
+}
+.page_content .boxes_div {
+    width: 45%;
+}
+.schedule_form .boxes_div {
+    width: 90%;
+    margin-top: 40px;
+}
+.inputs_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 2%;
+    padding-right: 2%;
+    position: relative;
+}
+.boxes_labels {
+    font-size: 13px;
+    width: 93%;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 2%;
+    margin-top: 10px;
+    position: relative;
+}
+.sizes_input {
+    height: 40px;
+    border: solid 1px #000000;
+    border-radius: 5px;
+    width: 18%;
+    margin-top: 10px;
+    font-size: 15px;
+}
+.plus_box, .minus_box {
+    margin-top: 8px;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    height: 30px;
+    width: 30px;
+    text-align: center;
+    margin-right: auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.minus_box {
+    position: absolute;
+    top: 5px;
+    right: -40px;
+}
+.plus_box:hover, .minus_box:hover {
+    background-color: #e9e9e9;
+    cursor: pointer;
+}
+.count_price_button {
+    margin-top: 30px;
+    color: white;
+    background-color: black;
+    border: none;
+    border-radius: 5px;
+    height: 40px;
+    width: 250px;
+    font-size: 17px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+/* Блок действий: кнопка + результат */
+.calc_actions {
+    width: 45%;
+    margin: 12px auto 40px; /* выравниваем по ширине блоков коробок */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+/* Итог — простой текст в одну строку, без карточек */
+.result_inline {
+    font-size: 20px;
+    color: #000;
+    line-height: 1.4;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result_inline .result_main {
+    font-weight: 600;          /* цена чутка жирнее */
+}
+
+.result_inline .result_meta {
+    color: #555;               /* объём второстепенный */
+}
+
+.result_inline .result_sep {
+    margin: 0 8px;
+    color: #888;
+}
+
+/* Состояния */
+.result_inline.error { color: #c00000; }
+.result_inline.warn  { color: #8a5a00; }
+.result_inline.loading { color: #333; }
+
+/* Совместимость с вашими ширинами */
+@media screen and (max-width: 1200px) {
+    .calc_actions { width: 60%; }
+}
+@media screen and (max-width: 900px) {
+    .calc_actions { width: 80%; }
+}
+@media screen and (max-width: 700px) {
+    .calc_actions {
+        width: 90%;
+        flex-direction: column;    /* на мобилке результат под кнопкой */
+        /*align-items: stretch;*/
+        gap: 10px;
+    }
+    .result_inline { white-space: normal; }
+}
+
+/* лёгкие состояния для кнопки — в вашем стиле */
+.count_price_button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.count_price_button:focus-visible {
+    outline: 3px solid #9ad0ff;
+    outline-offset: 2px;
+}
+
+@media screen and (max-width: 700px) {
+    .select_calculator {
+        width: 90%;
+    }
+    .page_content .boxes_div {
+        width: 80%;
+    }
+}

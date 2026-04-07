@@ -1,0 +1,465 @@
+.admin-orders-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    align-items: stretch;
+}
+
+.admin-orders-page .admin-card-filters {
+    width: 100%;
+    max-width: 1000px;
+    margin: 90px auto 24px;
+}
+
+.page_content.admin-orders-page {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Карточки (фильтры + таблица) */
+.admin-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 24px 28px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    width: 100%;
+}
+
+/* Заголовки и подзаголовки */
+.admin-heading {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.admin-subtitle {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Форма фильтров */
+.admin_form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Обёртка одного поля формы */
+.admin-field {
+    width: 100%;
+}
+
+/* Подписи к полям */
+.admin_title {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #374151;
+}
+
+/* Сетка для дат и других полей, которые удобно располагать в два столбца */
+.admin-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin-top: 4px;
+}
+
+/* Инпуты */
+.admin-input {
+    height: 40px;
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 0 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-table-wrapper .react-datepicker__input-container input {
+    width: 140px;
+    height: 40px;
+}
+
+.admin-input::placeholder {
+    color: #9ca3af;
+}
+
+.admin-input:focus {
+    outline: none;
+    border-color: #b752c9;
+    box-shadow: 0 0 0 2px rgba(183, 82, 201, 0.2);
+}
+
+/* Стилизация DatePicker инпутов внутри формы */
+.admin_form .react-datepicker__input-container input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    padding: 0 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin_form .react-datepicker__input-container input:focus {
+    outline: none;
+    border-color: #b752c9;
+    box-shadow: 0 0 0 2px rgba(183, 82, 201, 0.2);
+}
+
+/* Селекты */
+.select_admin {
+    width: 100%;
+    height: 40px;
+    outline: none;
+}
+
+.admin-select {
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 0 10px;
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background-color: #ffffff;
+}
+
+.admin-select:focus {
+    border-color: #b752c9;
+    box-shadow: 0 0 0 2px rgba(183, 82, 201, 0.2);
+}
+
+/* Основная кнопка */
+.admin-button-primary {
+    padding: 0 18px;
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    background: #b752c9;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.05s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.admin-button-primary:hover:not(:disabled) {
+    box-shadow: 0 8px 18px rgba(183, 82, 201, 0.3);
+}
+
+.admin-button-primary:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(183, 82, 201, 0.25);
+}
+
+.admin-button-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* Основная кнопка на всю ширину */
+.admin-button-primary--full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Вторичная кнопка (чёрная) */
+.admin-button-secondary {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #000000;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+
+.admin-button-secondary:hover {
+    background-color: #000000cc;
+}
+
+.admin-button-secondary:active {
+    transform: translateY(1px);
+}
+
+/* Вторичная кнопка-призрак (контурная) */
+.admin-button-secondary--ghost {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.admin-button-secondary--ghost:hover {
+    background-color: #f3f4f6;
+}
+
+/* Хедер действий над таблицей */
+.admin-actions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.admin-actions-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Таблица */
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto; /* горизонтальный скролл */
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-orders-table {
+    width: 100%;
+    min-width: 1300px; /* подбери под себя: 1300–1600px */
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin_form .calculator_label {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #374151;
+}
+
+.admin_form .select_calculator, .admin_form .select_calculator .__select {
+    width: 100%;
+}
+
+.admin_form .select_calculator .__select .__select__title {
+    border: 1px solid #d1d5db;
+}
+
+/* Оформление таблицы заказов */
+.admin-orders-table thead {
+    background-color: #f9fafb;
+}
+
+.admin-orders-table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #4b5563;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-orders-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.admin-orders-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.admin-orders-table tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.admin-orders-table tbody td {
+    padding: 8px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Пустое состояние таблицы */
+.admin-table-empty {
+    text-align: center;
+    padding: 20px 12px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Адаптив для маленьких экранов */
+@media (max-width: 900px) {
+    .admin-orders-page {
+        padding: 24px 12px 40px;
+    }
+
+    .admin-card {
+        padding: 18px 16px 22px;
+    }
+
+    .admin-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-actions-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-button-primary--full {
+        width: 100%;
+    }
+}
+
+/* Спиннер для кнопки и таблицы */
+.admin-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #b752c9;
+    animation: admin-spin 0.6s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes admin-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Строка "Загрузка заказов..." в таблице */
+.admin-table-loading {
+    text-align: center;
+    padding: 20px 12px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.menu-button {
+    position: fixed;
+    top: 100px;
+    left: 30px;
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.menu-button:hover {
+    background: #1f2937;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100vw;
+    height: 100%;
+    background: white;
+    color: #111;
+    transition: left 0.3s ease;
+    z-index: 1200;
+    padding: 20px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+    color: #111;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 60px 0 0 20px;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin: 20px 0;
+}
+
+.sidebar nav ul li a {
+    color: #111;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.2s ease;
+}
+
+.sidebar nav ul li a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.admin-modal {
+    width: min(860px, 100%);
+    background: rgba(255,255,255, 0.98);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+
+.admin-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.admin-modal__title { font-weight: 700; font-size: 16px; }
+
+.admin-modal__close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+.admin-modal__body { padding: 14px 16px; }
+
+.admin-modal__footer {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

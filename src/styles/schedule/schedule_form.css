@@ -1,0 +1,345 @@
+.popup_schedule {
+    height: 800px;
+    overflow: scroll;
+    animation: window-popup-schedule 0.5s ease-in-out;
+}
+
+.popup_schedule.popup_schedule_success {
+    height: auto;
+    max-height: 520px;
+    overflow: hidden;
+}
+
+@keyframes window-popup-schedule {
+    from {
+        transform: translateY(-29em) scale(0.5);
+    }
+    to {
+        transform: translateY(-400px) scale(1);
+    }
+}
+
+.schedule_form_title {
+    color: #000000;
+    font-weight: 600;
+    font-size: 18px;
+    margin-top: 40px;
+}
+
+.schedule_form_button {
+    background-color: black;
+    height: 35px;
+    padding-right: 20px;
+    padding-left: 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    margin: 30px auto 50px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.schedule_comment {
+    width: 100%;
+    height: 90px;
+    margin-top: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #000;
+    padding: 10px;
+}
+
+.schedule_form .modal_window_title {
+    font-size: 17px;
+}
+
+.schedule_success_modal {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 10px 0;
+}
+
+.schedule_success_icon_wrap {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.schedule_success_icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.schedule_success_title {
+    font-size: 24px !important;
+    margin-bottom: 10px;
+}
+
+.schedule_success_text {
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #4b5563;
+}
+
+.schedule_success_actions {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 20px;
+}
+
+.schedule_success_button {
+    padding: 20px;
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+}
+
+.schedule_success_button + .schedule_success_button {
+    margin-top: 12px;
+}
+
+.schedule_success_button_secondary {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+}
+
+.react-datepicker__input-container input {
+    display: block;
+    width: 300px;
+    height: 30px;
+    margin-left: 13px;
+}
+
+.schedule_form input[type="checkbox"], .registration_form input[type="checkbox"] {
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+    /*bottom: 20px;*/
+    width: 20px;
+    height: 20px;
+    transform: translate(-372px, 126px);
+    /*position: absolute;*/
+}
+
+/* Создаем стилизованный чекбокс */
+.custom-checkbox {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    /*background-color: black;*/
+    border-radius: 3px;
+    border: 1px solid black;
+    /*cursor: pointer;*/
+    position: relative;
+    transform: translateY(4px);
+    margin-top: 20px;
+    /*color: #1f5bff;*/
+}
+
+/* Показываем галочку, когда чекбокс отмечен */
+input[type="checkbox"]:checked + .custom-checkbox::after {
+    content: '\2713'; /* галочка */
+    font-size: 19px;
+    color: black;
+    position: absolute;
+    transform: translate(2px, -3px);
+    /*left: 5px;*/
+    z-index: 10;
+}
+
+.schedule_pickup_alert {
+    margin-top: 14px;
+    padding: 15px 15px 10px;
+    border-radius: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffe69c;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.schedule_pickup_alert_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #856404;
+}
+
+.schedule_pickup_alert_icon {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #856404;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.schedule_pickup_alert_text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #5c4b00;
+    line-height: 1.5;
+}
+
+.schedule_pickup_alert_price {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #5c4b00;
+}
+
+.schedule_pickup_alert_price ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+}
+
+.schedule_pickup_alert_price li {
+    margin-bottom: 4px;
+}
+
+.schedule_pickup_alert_extra {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Добавь в schedule_form.css */
+
+.schedule_extra_block {
+    margin-top: 10px;
+    padding: 14px 15px;
+    border-radius: 16px;
+    border: 1px solid #e8e8e8;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.schedule_check_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.schedule_check_row input[type="checkbox"] {
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    width: 16px;
+    height: 16px;
+}
+
+.schedule_text_input {
+    width: 100%;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #000;
+    padding: 0 12px;
+    font-size: 15px;
+}
+
+.schedule_agreement_label {
+    cursor: pointer;
+}
+
+/* Блок расчёта стоимости */
+.schedule_total_alert {
+    margin-top: 18px;
+    padding: 15px 15px 12px;
+    border-radius: 20px;
+    background: #f5f7ff;
+    border: 1px solid #dfe6ff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.schedule_total_alert_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1f2a5a;
+}
+
+.schedule_total_alert_icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #1f2a5a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.schedule_total_rows {
+    margin-top: 12px;
+}
+
+.schedule_total_row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+    padding: 6px 0;
+    color: #1f2a5a;
+}
+
+.schedule_total_row b {
+    font-size: 14px;
+}
+
+.schedule_total_divider {
+    height: 1px;
+    background: rgba(31, 42, 90, 0.12);
+    margin: 10px 0;
+}
+
+.schedule_total_row_total {
+    font-size: 15px;
+}
+
+.schedule_total_row_total b {
+    font-size: 16px;
+}
+
+.schedule_total_hint {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: rgba(31, 42, 90, 0.75);
+    line-height: 1.35;
+}
+
+/* общий стиль как у твоих инпутов */
+.schedule_textarea_input {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,.12);
+    outline: none;
+    resize: none;              /* чтобы не тянули вручную */
+    overflow: hidden;          /* чтобы не было скролла */
+    line-height: 1.2;
+    white-space: pre-wrap;     /* переносы */
+    word-break: break-word;    /* перенос длинных кусков */
+}

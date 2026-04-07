@@ -1,0 +1,141 @@
+.submit_button {
+    padding: 0 15px;
+    display: block;
+    width: 200px;
+    font-weight: 600;
+    height: 50px;
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-family: Montserrat, Arial, sans-serif;
+    cursor: pointer;
+    background-color: #f81c87;
+}
+
+.name_input {
+    color: black;
+    border: 1px solid #b752c9;
+    background-color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 400;
+    height: 50px;
+    width: 220px;
+    padding: 15px;
+}
+
+.tel_input {
+    color: black;
+    border: 1px solid #f81c87;
+    background-color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 400;
+    height: 50px;
+    width: 243px;
+    padding: 15px 15px 15px 30px;
+}
+.tel_field {
+    position: relative;
+    display: block;
+}
+
+.span_tel {
+    position: absolute;
+    left: 12px;
+    top: 25px; /* половина высоты инпута 50px */
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+}
+
+.application_form {
+    margin-top: 20px;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    width: 700px;
+}
+
+.form_error {
+    color: red;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+    padding-left: 2px;
+    line-height: 1.2;
+    display: block;
+    min-height: 16px; /* чтобы место под ошибку было даже если текста нет */
+}
+
+.application_form_inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media screen and (max-width: 850px) {
+    .application_form {
+        width: 600px;
+    }
+
+    .name_input {
+        width: 175px;
+    }
+
+    .tel_input {
+        width: 205px;
+        margin-left: 10px;
+    }
+
+    .form_error {
+        margin-left: 10px;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .application_form {
+        flex-flow: column;
+        align-items: center;
+        justify-content: center;
+        width: 80%;
+    }
+
+    .name_input {
+        height: 35px;
+    }
+
+    .tel_input {
+        height: 35px;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .form_error {
+        margin-top: 1px;
+    }
+
+    .submit_button {
+        height: 35px;
+        width: 150px;
+        margin-top: 0;
+    }
+
+    .span_tel {
+        top: 24px;          /* половина 35px */
+    }
+
+    .application_form_inputs {
+        flex-flow: column;
+        gap: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@keyframes btnspin {
+    to {
+        transform: rotate(360deg)
+    }
+}
